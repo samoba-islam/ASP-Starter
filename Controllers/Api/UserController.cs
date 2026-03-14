@@ -1,3 +1,5 @@
+using HybridAspNetApp.Data;
+using HybridAspNetApp.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HybridAspNetApp.Controllers.Api;
@@ -6,9 +8,19 @@ namespace HybridAspNetApp.Controllers.Api;
 [Route("api/[controller]")]
 public class UserController : ControllerBase
 {
-    [HttpGet]
-    public object Get()
+    private readonly AppDbContext _db;
+
+    public UserController(AppDbContext db)
     {
-        return new { name = "Shawon", role = "Developer" };
+        _db = db;
+    }
+
+    [HttpPost]
+    public IActionResult CreateUser([FromBody] User user)
+    {
+        _db.Users.Add(user);
+        _db.SaveChanges();
+
+        return Ok(user);
     }
 }
