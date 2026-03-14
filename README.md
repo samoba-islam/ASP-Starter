@@ -46,7 +46,14 @@ Default local URLs are defined in `Properties/launchSettings.json`.
 ```bash
 dotnet publish -c Release
 ```
+## 👤 Author
 
+**Shawon Hossain**
+
+- GitHub: [@samoba-islam](https://github.com/samoba-islam)
+- Website: [samoba.pages.dev](https://samoba.pages.dev)
+
+---
 ## License
 
 This project is licensed under the GNU General Public License v3.0. See `LICENSE`.
